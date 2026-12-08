@@ -24,6 +24,30 @@
           "value": "论文将问题 5.3 与加权最大割的 $4/5$ 下界联系起来。定理 2.2 单独要求 $G[R]$ 的每个分量都是二分图。原题条件中的量词遍历 $v\\in L$，仅凭该条件无法保证所选划分满足这项要求。例如，对五环取 $L=\\varnothing$、$R=V(G)$，原题条件成立，而右侧是整个非二分的五环。"
         }
       },
+      "review": {
+        "boundary_cases": "On an empty graph both sets are empty. On any graph L may be empty and R the whole vertex set. With R empty the full vertex set must be independent. A singleton in G[R] is a connected component.",
+        "correspondence": {
+          "conclusion": "There exist disjoint L and R covering the vertex set, with L independent and with each induced extension by one vertex of L bipartite.",
+          "correspondence": "The frozen English and Chinese statements agree with the original Question 5.3 and with wishpool_target_prop clause by clause. Mathlib's three-clique exclusion and two-colorability express the graph-theoretic predicates.",
+          "definitions": "The vertex type is finite, the graph is simple, the partition is disjoint with full coverage, and induced graphs keep all edges between included vertices. The support of each right-side component is mapped from the subtype back to the whole vertex set.",
+          "hypotheses": "A finite simple graph is triangle-free and every vertex has degree at most three. The two sides have no nonemptiness lower bound in the printed question.",
+          "reviewer": "site-review-wXTYcogIW2NfZ05FzIOx8twcZhnDMe0B0hhUCM0p3D0",
+          "scope": "The review covers the printed assertion. The surrounding weighted-cut application requires an additional condition on G[R]. The proof for the printed assertion does not determine the strengthened existence statement or the weighted conjecture.",
+          "source_statement": "The complete Question 5.3 in Section 5 of arXiv:2611.05178v1 (3 November 2026), read with Section 1's graph and cut definitions and checked against both frozen readings."
+        },
+        "dependencies": "Lean 4.35.0 and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679. The exact proposed solution imports only Target and compiles against the frozen material. The source's Lemma 2.1 and Theorem 2.2 are used to check the scope of the motivation.",
+        "domains": "All finite vertex sets and simple triangle-free graphs of maximum degree three, with no assumptions of nonemptiness, connectedness, exact regularity or weights.",
+        "evidence": {
+          "audit_sha256": "c9a3cc4a652506b5919ffa2ba301aaa9504a1ce2c5b2ab2caa655e9f374693c1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bad6ce93d2d7d321fbf7515e25fe2d703b580a050e448c14c9fe9a8b77c4a1b1"
+        },
+        "nonvacuity": "The empty-left-side witness makes only the extension quantifier vacuous, while disjointness, coverage and independence still hold. Theorem 2.2 requires bipartiteness on the right even in that boundary case.",
+        "preparer": "site-publication-f3050696ff9ce0bd776d1bd84d6cc527363d5b7b",
+        "reviewer": "site-review-wXTYcogIW2NfZ05FzIOx8twcZhnDMe0B0hhUCM0p3D0",
+        "source_sha256": "a9dc30428598d32745102d2e9242485868b1892648382d4bf80ed85a08d017cf",
+        "target_digest": "de803b23afa823e68278e1b6b46f392707fbdfc86d379a825a0833a64b96b5a8"
+      },
       "source": {
         "authors": [
           "Will Hausmann"
@@ -34,7 +58,7 @@
         "revision": "f3050696ff9ce0bd776d1bd84d6cc527363d5b7b",
         "sha256": "a9dc30428598d32745102d2e9242485868b1892648382d4bf80ed85a08d017cf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "de803b23afa823e68278e1b6b46f392707fbdfc86d379a825a0833a64b96b5a8"
     }
   }
