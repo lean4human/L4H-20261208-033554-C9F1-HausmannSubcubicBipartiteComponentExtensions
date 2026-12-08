@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Neither connectedness nor a lower bound on vertex or edge counts is stated for Question 5.3. Empty graphs are admitted.",
+      "clause": "graph-domain",
+      "conclusion": "Each graph in the domain must admit a partition. The assertion has no edge-weight or cut-value parameter.",
+      "definitions": "Fintype models finiteness, SimpleGraph gives symmetric irreflexive adjacency, and CliqueFree 3 excludes three pairwise adjacent vertices.",
+      "dependencies": "Decidable adjacency is available classically on each finite graph and supplies the degree notation used by the Mathlib target.",
+      "hypotheses": "Section 1 supplies finiteness and simplicity and defines subcubic as degree at most three. Question 5.3 requires triangle-freeness.",
+      "nonvacuity": "The input hypotheses admit both an edgeless graph and a five-cycle. The partition exists for either case.",
+      "quantifiers": "The universal quantifier covers every finite simple graph, with a degree condition at each vertex.",
+      "scope_and_credit": "Will Hausmann, Weighted Max Cut in Subcubic Graphs, arXiv:2611.05178v1 (2026), Section 1 and Section 5, Question 5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "L can be empty with R equal to the whole graph. R can be empty exactly when the whole vertex set is independent.",
+      "clause": "partition-and-independence",
+      "conclusion": "The two sets cover all vertices and the left side induces only isolated vertices.",
+      "definitions": "The partition is expressed by disjointness and full vertex coverage. IsIndepSet says distinct vertices in L are nonadjacent.",
+      "dependencies": "Mathlib set operations and independence suffice. No upstream trureturing proof is imported.",
+      "hypotheses": "The printed question and Section 1's cut convention give no nonemptiness condition on either side.",
+      "nonvacuity": "Empty L satisfies independence and provides the witness used in the full constructive Lean proof of the printed statement.",
+      "quantifiers": "There is one pair of sets for each graph, before quantification over components and vertices.",
+      "scope_and_credit": "The partition is credited to Hausmann's formulation. The adaptation permits the empty side under the paper's printed conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Isolated vertices count as components. Empty R supplies no component and empty L supplies no vertex in the quantified range.",
+      "clause": "connected-component-and-vertex",
+      "conclusion": "For each indicated pair, the induced extension is bipartite. The statement concerns a separate two-colorability assertion for each pair.",
+      "definitions": "The subtype image of C.supp is V(C) in the original vertex type. IsBipartite is two-colorability of the full induced graph on V(C) union {v}.",
+      "dependencies": "The statement uses Mathlib connected components, their supports, induced graphs and two-colorability. The five-cycle is evidence on the additional condition only.",
+      "hypotheses": "Question 5.3 requires no separate bipartiteness of components of G[R]. Theorem 2.2 states that requirement explicitly.",
+      "nonvacuity": "For nonempty L, restricting any extension's two-coloring proves each component bipartite. When L is empty, a five-cycle shows the partition witness need not satisfy that property.",
+      "quantifiers": "The target ranges over all connected components of the induced right-hand graph and all left-hand vertices, including nonadjacent vertices.",
+      "scope_and_credit": "This is the printed Question 5.3. The strengthened existence statement needed for the weighted-cut route is outside the verified proof's scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bad6ce93d2d7d321fbf7515e25fe2d703b580a050e448c14c9fe9a8b77c4a1b1",
+  "repository": "lean4human/L4H-20261208-033554-C9F1-HausmannSubcubicBipartiteComponentExtensions",
+  "reviewer_operation": "site-review-wXTYcogIW2NfZ05FzIOx8twcZhnDMe0B0hhUCM0p3D0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I reread the complete printed Question 5.3, Section 1's graph conventions, Lemma 2.1, Theorem 2.2 and the paragraphs before and after the question in arXiv:2611.05178v1. Section 1 and Question 5.3 specify no nonempty sides. The bilingual frozen statement and exact Lean bytes account for the full graph domain, both partition conditions, independence, and the complete component-and-vertex quantifier. Section 5's claimed application uses a separate right-component bipartiteness hypothesis from Theorem 2.2. The exact local adapter proves only the printed target and the independent five-cycle check isolates the missing property of its witness.",
+  "source_digest": "a9dc30428598d32745102d2e9242485868b1892648382d4bf80ed85a08d017cf",
+  "target_id": "proposition"
+}

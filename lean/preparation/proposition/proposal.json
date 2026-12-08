@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every finite simple triangle-free graph $G$ of maximum degree at most three",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],\n  G.CliqueFree 3 →\n  (∀ v : V, G.degree v ≤ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a partition $V(G)=L\\sqcup R$ such that $L$ is independent",
+      "id": "partition-and-independence",
+      "lean_fragment": "∃ L R : Set V, Disjoint L R ∧ L ∪ R = Set.univ ∧ G.IsIndepSet L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every connected component $C$ of $G[R]$ and every vertex $v\\in L$, the induced graph $G[V(C)\\cup\\{v\\}]$ is bipartite",
+      "id": "connected-component-and-vertex",
+      "lean_fragment": "∀ (C : (G.induce R).ConnectedComponent) (v : V), v ∈ L →\n      (G.induce (Subtype.val '' C.supp ∪ {v})).IsBipartite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f3050696ff9ce0bd776d1bd84d6cc527363d5b7b",
+  "reading": {
+    "en": {
+      "contribution": "The proposition preserves the printed quantifiers. The partition with empty L and full R answers them affirmatively. For the weighted-cut argument, each right-side component must also be bipartite. On a five-cycle this particular partition fails the additional condition.",
+      "credit": "Will Hausmann posed Question 5.3 in Weighted Max Cut in Subcubic Graphs, arXiv:2611.05178v1 (2026), Section 5, under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The Lean4Human import supplies the formal statement and the empty-left-side proof.",
+      "motivation": "Section 5 connects the question to Theorem 2.2 and the weighted Max Cut bound of 4/5. Theorem 2.2 additionally requires bipartiteness of every right-side component.",
+      "statement": "Does every finite simple triangle-free graph $G$ of maximum degree at most three admit a partition $V(G)=L\\sqcup R$ such that $L$ is independent and, for every connected component $C$ of $G[R]$ and every vertex $v\\in L$, the induced graph $G[V(C)\\cup\\{v\\}]$ is bipartite?",
+      "title": "Hausmann’s Question 5.3 on bipartite component extensions in triangle-free subcubic graphs"
+    },
+    "zh": {
+      "contribution": "目标保留原文量词。取 L 为空集、R 为全体顶点即得肯定解答。加权最大割的推导还需要右侧各分量本身是二分图。五环上的这一组划分缺少该项条件。",
+      "credit": "Will Hausmann 在《Weighted Max Cut in Subcubic Graphs》arXiv:2611.05178v1（2026 年）第 5 节提出问题 5.3，原文采用 CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）。Lean4Human 导入工作完成了形式化题面和空左侧证明。",
+      "motivation": "论文第 5 节把原题与定理 2.2 及加权最大割的 4/5 下界相联系。定理 2.2 单列了右侧每个连通分量的二分性。",
+      "statement": "对任意最大度至多为三的有限简单无三角形图 $G$，是否存在划分 $V(G)=L\\sqcup R$，使 $L$ 是独立集，并且对诱导子图 $G[R]$ 的每个连通分量 $C$ 及 $L$ 中的每个顶点 $v$，诱导子图 $G[V(C)\\cup\\{v\\}]$ 都是二分图？",
+      "title": "Hausmann 问题 5.3：无三角形次三次图中分量加入一个顶点后的二分性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-033554-C9F1-HausmannSubcubicBipartiteComponentExtensions",
+  "review_scope": {
+    "boundary_cases": "On an empty graph both sets are empty. On any graph L may be empty and R the whole vertex set. With R empty the full vertex set must be independent. A singleton in G[R] is a connected component.",
+    "correspondence": {
+      "conclusion": "There exist disjoint L and R covering the vertex set, with L independent and with each induced extension by one vertex of L bipartite.",
+      "correspondence": "The frozen English and Chinese statements agree with the original Question 5.3 and with wishpool_target_prop clause by clause. Mathlib's three-clique exclusion and two-colorability express the graph-theoretic predicates.",
+      "definitions": "The vertex type is finite, the graph is simple, the partition is disjoint with full coverage, and induced graphs keep all edges between included vertices. The support of each right-side component is mapped from the subtype back to the whole vertex set.",
+      "hypotheses": "A finite simple graph is triangle-free and every vertex has degree at most three. The two sides have no nonemptiness lower bound in the printed question.",
+      "reviewer": "site-review-wXTYcogIW2NfZ05FzIOx8twcZhnDMe0B0hhUCM0p3D0",
+      "scope": "The review covers the printed assertion. The surrounding weighted-cut application requires an additional condition on G[R]. The proof for the printed assertion does not determine the strengthened existence statement or the weighted conjecture.",
+      "source_statement": "The complete Question 5.3 in Section 5 of arXiv:2611.05178v1 (3 November 2026), read with Section 1's graph and cut definitions and checked against both frozen readings."
+    },
+    "dependencies": "Lean 4.35.0 and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679. The exact proposed solution imports only Target and compiles against the frozen material. The source's Lemma 2.1 and Theorem 2.2 are used to check the scope of the motivation.",
+    "domains": "All finite vertex sets and simple triangle-free graphs of maximum degree three, with no assumptions of nonemptiness, connectedness, exact regularity or weights.",
+    "nonvacuity": "The empty-left-side witness makes only the extension quantifier vacuous, while disjointness, coverage and independence still hold. Theorem 2.2 requires bipartiteness on the right even in that boundary case.",
+    "preparer": "site-publication-f3050696ff9ce0bd776d1bd84d6cc527363d5b7b",
+    "reviewer": "site-review-wXTYcogIW2NfZ05FzIOx8twcZhnDMe0B0hhUCM0p3D0",
+    "source_sha256": "a9dc30428598d32745102d2e9242485868b1892648382d4bf80ed85a08d017cf",
+    "target_digest": "de803b23afa823e68278e1b6b46f392707fbdfc86d379a825a0833a64b96b5a8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Will Hausmann"
+    ],
+    "locator": "arXiv:2611.05178v1, §5 (Conclusion), Question 5.3.",
+    "path": "README.md",
+    "prior_credit": "Will Hausmann posed the question in arXiv:2611.05178v1 and linked it to the weighted Max Cut conjecture. The Lean4Human import formalizes the printed quantifiers. The empty-left-side proof was developed for this import.",
+    "revision": "f3050696ff9ce0bd776d1bd84d6cc527363d5b7b",
+    "sha256": "a9dc30428598d32745102d2e9242485868b1892648382d4bf80ed85a08d017cf"
+  },
+  "source_digest": "a9dc30428598d32745102d2e9242485868b1892648382d4bf80ed85a08d017cf",
+  "sources": {
+    "README.md": {
+      "sha256": "a9dc30428598d32745102d2e9242485868b1892648382d4bf80ed85a08d017cf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],\n  G.CliqueFree 3 →\n  (∀ v : V, G.degree v ≤ 3) →\n  ∃ L R : Set V, Disjoint L R ∧ L ∪ R = Set.univ ∧ G.IsIndepSet L ∧\n    (∀ (C : (G.induce R).ConnectedComponent) (v : V), v ∈ L →\n      (G.induce (Subtype.val '' C.supp ∪ {v})).IsBipartite)\n)\n",
+    "state": "preparing",
+    "target_digest": "de803b23afa823e68278e1b6b46f392707fbdfc86d379a825a0833a64b96b5a8"
+  },
+  "target_id": "proposition"
+}
