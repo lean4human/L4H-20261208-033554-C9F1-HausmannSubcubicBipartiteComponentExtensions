@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-033554-C9F1-HausmannSubcubicBipartiteComponentExtensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every finite simple triangle-free graph $G$ of maximum degree at most three admit a partition $V(G)=L\\sqcup R$ such that $L$ is independent and, for every connected component $C$ of $G[R]$ and every vertex $v\\in L$, the induced graph $G[V(C)\\cup\\{v\\}]$ is bipartite?",
+          "title": "Hausmann’s Question 5.3 on bipartite component extensions in triangle-free subcubic graphs",
+          "value": "The paper presents Question 5.3 as a route to the weighted Max Cut bound of $4/5$. Theorem 2.2 separately requires each component of $G[R]$ to be bipartite. The printed condition, with its quantifier over $v\\in L$, does not guarantee that requirement for the chosen partition. For the five-cycle, $L=\\varnothing$ and $R=V(G)$ satisfy the printed conditions, but the right side is the whole, nonbipartite cycle."
+        },
+        "zh": {
+          "statement": "对任意最大度至多为三的有限简单无三角形图 $G$，是否存在划分 $V(G)=L\\sqcup R$，使 $L$ 是独立集，并且对诱导子图 $G[R]$ 的每个连通分量 $C$ 及 $L$ 中的每个顶点 $v$，诱导子图 $G[V(C)\\cup\\{v\\}]$ 都是二分图？",
+          "title": "Hausmann 问题 5.3：无三角形次三次图中分量加入一个顶点后的二分性",
+          "value": "论文将问题 5.3 与加权最大割的 $4/5$ 下界联系起来。定理 2.2 单独要求 $G[R]$ 的每个分量都是二分图。原题条件中的量词遍历 $v\\in L$，仅凭该条件无法保证所选划分满足这项要求。例如，对五环取 $L=\\varnothing$、$R=V(G)$，原题条件成立，而右侧是整个非二分的五环。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Will Hausmann"
+        ],
+        "locator": "arXiv:2611.05178v1, §5 (Conclusion), Question 5.3.",
+        "path": "README.md",
+        "prior_credit": "Will Hausmann posed the question in arXiv:2611.05178v1 and linked it to the weighted Max Cut conjecture. The Lean4Human import formalizes the printed quantifiers. The empty-left-side proof was developed for this import.",
+        "revision": "f3050696ff9ce0bd776d1bd84d6cc527363d5b7b",
+        "sha256": "a9dc30428598d32745102d2e9242485868b1892648382d4bf80ed85a08d017cf"
+      },
+      "state": "preparing",
+      "target_digest": "de803b23afa823e68278e1b6b46f392707fbdfc86d379a825a0833a64b96b5a8"
+    }
+  }
 }
